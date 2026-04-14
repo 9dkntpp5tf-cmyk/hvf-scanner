@@ -1,0 +1,17 @@
+[Unit]
+Description=HVF Scanner
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/hvf-scanner
+ExecStart=/root/hvf-scanner/venv/bin/python3 /root/hvf-scanner/hvf_scanner.py
+Restart=on-failure
+RestartSec=30
+EnvironmentFile=/root/hvf-scanner/.env
+StandardOutput=append:/root/hvf-scanner/hvf_scanner.log
+StandardError=append:/root/hvf-scanner/hvf_scanner.log
+
+[Install]
+WantedBy=multi-user.target
